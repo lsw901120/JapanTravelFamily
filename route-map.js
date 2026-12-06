@@ -7,6 +7,7 @@ const points = {
   unatoto: [139.69576, 35.69142],
   lumine: [139.70115, 35.68969],
   shinjuku3: [139.70424, 35.69113],
+  standardShinjuku: [139.70299, 35.69133],
   higashi: [139.70768, 35.69894],
   narita: [140.38740, 35.77287],
   chiba: [140.11382, 35.61344],
@@ -64,7 +65,7 @@ const points = {
   omotesando: [139.71238, 35.66523],
   aoyama1: [139.72424, 35.67273],
   tokyo: [139.76669, 35.68128],
-  yaesu: [139.76923, 35.68040],
+  standardYaechika: [139.76975, 35.67979],
   kyobashi: [139.77019, 35.67695],
   nihonbashi: [139.77389, 35.68213],
   mitsukoshimae: [139.77316, 35.68485],
@@ -73,6 +74,8 @@ const points = {
   kappabashi: [139.78817, 35.71419],
   ginzaStation: [139.76311, 35.67285],
   itoya: [139.76689, 35.67397],
+  standardGinza: [139.76520, 35.67373],
+  mitsukoshiGinza: [139.76632, 35.67160],
   hyotanya: [139.76536, 35.66901],
   yurakucho: [139.76291, 35.67513],
   marunouchi: [139.76270, 35.67973],
@@ -105,22 +108,22 @@ const sundayFinish = [['parco', '시부야', 'sw'], ['coco', '코코카라', 'sw
 const sundayLegStart = ['walk', 'shinjuku', 'shinjuku3'];
 const sundayLegReturn = ['rail', 'shibuya', 'shinjuku'];
 const mondayStops = [
-  ['shinjuku', '신주쿠', 'w'], ['tokyo', '도쿄역·야에스', 'e'],
+  ['shinjuku', '신주쿠', 'w'], ['standardYaechika', '스탠다드 프로덕츠 · 야에치카', 'e'],
 ];
 const mondayFinish = [
-  ['kappabashi', '갓파바시', 'ne'], ['itoya', '긴자', 'se'],
+  ['kappabashi', '갓파바시', 'ne'], ['standardGinza', '스탠다드 프로덕츠 · 긴자', 'se'],
   ['marunouchi', '마루노우치', 'nw'], returnStop,
 ];
 const mondayStart = [
   ['rail', 'shinjuku', 'yotsuya', 'iidabashi', 'kanda', 'tokyo'],
-  ['walk', 'tokyo', 'yaesu'],
+  ['walk', 'tokyo', 'standardYaechika'],
 ];
 const ginzaLine = ['kyobashi', 'nihonbashi', 'mitsukoshimae', 'kanda', 'suehirocho', 'tawaramachi'];
 const kappabashiFromTawaramachi = ['walk', 'tawaramachi', 'kappabashi'];
 const mondayEnd = [
   ['walk', 'kappabashi', 'tawaramachi'],
   ['rail', ...[...ginzaLine].reverse(), 'ginzaStation'],
-  ['walk', 'ginzaStation', 'itoya', 'hyotanya', 'yurakucho', 'marunouchi', 'tokyo'],
+  ['walk', 'ginzaStation', 'itoya', 'standardGinza', 'mitsukoshiGinza', 'hyotanya', 'yurakucho', 'marunouchi', 'tokyo'],
   ['rail', 'tokyo', 'kanda', 'iidabashi', 'yotsuya', 'shinjuku'],
 ];
 
@@ -129,10 +132,10 @@ const days = {
     base: 'local',
     stops: [
       ['shinjuku', 'JR 신주쿠역', 'sw'], ['hotel', '숙소', 'ne'], ['unatoto', '우나토토', 'nw'],
-      ['lumine', '루미네 2', 'se'], ['shinjuku3', '신주쿠산초메', 'se'],
+      ['lumine', '루미네 2', 'se'], ['standardShinjuku', '스탠다드 프로덕츠 · 신주쿠', 'se'],
       ['maruetsu', '마루에츠', 'e'], ['hotel', '숙소 복귀', 'ne'],
     ],
-    legs: [['walk', 'shinjuku', 'hotel', 'unatoto', 'lumine', 'shinjuku3', 'maruetsu', 'hotel']],
+    legs: [['walk', 'shinjuku', 'hotel', 'unatoto', 'lumine', 'standardShinjuku', 'maruetsu', 'hotel']],
     airport: {time: '14:23 → 15:41', inbound: true},
   },
   2: {
@@ -213,7 +216,7 @@ const days = {
         mealStop: 'ogawa',
         stops: [...mondayStops, ['ogawa', '오가와 · 닌교초', 'e'], ...mondayFinish],
         legs: [
-          ...mondayStart, ['meal-walk', 'yaesu', 'nihonbashi'],
+          ...mondayStart, ['meal-walk', 'standardYaechika', 'nihonbashi'],
           ['meal-rail', 'nihonbashi', 'ningyocho'],
           ['meal-walk', 'ningyocho', 'ogawa', 'ningyocho'],
           ['meal-rail', 'ningyocho', 'higashiNihombashi', 'asakusabashi', 'kuramae', 'asakusaStation'],
@@ -225,7 +228,7 @@ const days = {
         mealStop: 'motomura',
         stops: [...mondayStops, ['motomura', '규카츠 모토무라 · 야에스', 'se'], ...mondayFinish],
         legs: [
-          ...mondayStart, ['meal-walk', 'yaesu', 'motomura', 'kyobashi'],
+          ...mondayStart, ['meal-walk', 'standardYaechika', 'motomura', 'kyobashi'],
           ['meal-rail', ...ginzaLine.slice(0, -1)], ['rail', 'suehirocho', 'tawaramachi'],
           kappabashiFromTawaramachi, ...mondayEnd,
         ],
@@ -235,7 +238,7 @@ const days = {
         mealStop: 'ichinisan',
         stops: [...mondayStops, ['ichinisan', '규카츠 이치니산 · 아키하바라', 'w'], ...mondayFinish],
         legs: [
-          ...mondayStart, ['walk', 'yaesu', 'tokyo'], ['meal-rail', 'tokyo', 'kanda', 'akihabara'],
+          ...mondayStart, ['walk', 'standardYaechika', 'tokyo'], ['meal-rail', 'tokyo', 'kanda', 'akihabara'],
           ['meal-walk', 'akihabara', 'ichinisan', 'suehirocho'],
           ['rail', 'suehirocho', 'tawaramachi'], kappabashiFromTawaramachi, ...mondayEnd,
         ],
