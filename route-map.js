@@ -52,6 +52,13 @@ const points = {
   teleport: [139.77878, 35.62732],
   osaki: [139.72850, 35.61942],
   ebisu: [139.70990, 35.64669],
+  hiroo: [139.72212, 35.65228],
+  roppongi: [139.73140, 35.66284],
+  keyakizaka: [139.72989, 35.65921],
+  kokuritsuKyogijo: [139.71394, 35.68010],
+  yoyogi: [139.70206, 35.68330],
+  tochomae: [139.69281, 35.69061],
+  shinjukuNishiguchi: [139.69917, 35.69313],
   shibuya: [139.70241, 35.65897],
   coco: [139.69931, 35.65863],
   parco: [139.69897, 35.66200],
@@ -104,9 +111,20 @@ const shinjukuReturn = ['osaki', 'ebisu', 'shibuya', 'shinjuku'];
 const odaibaReturn = ['rail', 'teleport', 'oimachi', ...shinjukuReturn];
 const returnStop = ['shinjuku', '신주쿠 복귀', 'sw'];
 const sundayStart = ['shinjuku', '신주쿠', 'nw'];
-const sundayFinish = [['parco', '시부야', 'sw'], ['coco', '코코카라', 'sw'], returnStop];
+const sundayFinish = [
+  ['parco', '시부야', 'sw'],
+  ['coco', '코코카라', 'sw'],
+  ['keyakizaka', '롯폰기·케야키자카', 'se'],
+  ['hotel', '히가시신주쿠 숙소 복귀', 'nw'],
+];
 const sundayLegStart = ['walk', 'shinjuku', 'shinjuku3'];
-const sundayLegReturn = ['rail', 'shibuya', 'shinjuku'];
+const sundayEveningLegs = [
+  ['rail', 'shibuya', 'ebisu', 'hiroo', 'roppongi'],
+  ['walk', 'roppongi', 'keyakizaka', 'roppongi'],
+  ['rail', 'roppongi', 'aoyama1', 'kokuritsuKyogijo', 'yoyogi', 'shinjuku', 'tochomae'],
+  ['rail', 'tochomae', 'shinjukuNishiguchi', 'higashi'],
+  ['walk', 'higashi', 'hotel'],
+];
 const mondayStops = [
   ['shinjuku', '신주쿠', 'w'], ['standardYaechika', '스탠다드 프로덕츠 · 야에치카', 'e'],
 ];
@@ -173,7 +191,7 @@ const days = {
         stops: [sundayStart, ['spiral', '아오야마', 'e'], ['danton', '하라주쿠', 'nw'], ...sundayFinish],
         legs: [
           sundayLegStart, ['rail', 'shinjuku3', 'omotesando'],
-          ['walk', 'omotesando', 'spiral', ...shibuyaWalk], sundayLegReturn,
+          ['walk', 'omotesando', 'spiral', ...shibuyaWalk], ...sundayEveningLegs,
         ],
       },
       {
@@ -187,7 +205,7 @@ const days = {
           sundayLegStart, ['meal-rail', 'shinjuku3', 'akebonobashi', 'ichigaya', 'kudanshita', 'jimbocho'],
           ['meal-walk', 'jimbocho', 'jimbochoButa', 'jimbocho'],
           ['meal-rail', 'jimbocho', 'kudanshita', 'hanzomon', 'nagatacho', 'aoyama1', 'omotesando'],
-          ['walk', 'omotesando', 'spiral', ...shibuyaWalk], sundayLegReturn,
+          ['walk', 'omotesando', 'spiral', ...shibuyaWalk], ...sundayEveningLegs,
         ],
       },
       {
@@ -202,7 +220,7 @@ const days = {
           ['meal-walk', 'ikebukuro', 'ikButa', 'ikebukuro'],
           ['meal-rail', 'ikebukuro', 'shinjuku3', 'meiji'],
           ['meal-walk', 'meiji', 'beams', 'spiral'],
-          ['walk', 'spiral', ...shibuyaWalk], sundayLegReturn,
+          ['walk', 'spiral', ...shibuyaWalk], ...sundayEveningLegs,
         ],
       },
     ],
