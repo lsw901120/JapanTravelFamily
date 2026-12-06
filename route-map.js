@@ -86,6 +86,7 @@ const saturdayLegs = [
   ['walk', 'daiba', 'divercity', 'odaiba', 'teleport'],
 ];
 const shinjukuReturn = ['osaki', 'ebisu', 'shibuya', 'shinjuku'];
+const odaibaReturn = ['rail', 'teleport', 'oimachi', ...shinjukuReturn];
 const returnStop = ['shinjuku', '신주쿠 복귀', 'sw'];
 const sundayStart = ['shinjuku', '신주쿠', 'nw'];
 const sundayFinish = [['parco', '시부야', 'sw'], ['coco', '코코카라', 'sw'], returnStop];
@@ -128,20 +129,22 @@ const days = {
       {
         label: '선택 안 함',
         stops: [...saturdayStops, returnStop],
-        legs: [...saturdayLegs, ['rail', 'teleport', ...shinjukuReturn]],
+        legs: [...saturdayLegs, odaibaReturn],
       },
       {
         label: '보테쥬 아트레 오이마치점',
+        mealStop: 'oimachi',
         stops: [...saturdayStops, ['oimachi', '보테쥬 · 오이마치', 's'], returnStop],
-        legs: [...saturdayLegs, ['rail', 'teleport', 'oimachi'], ['rail', 'oimachi', ...shinjukuReturn]],
+        legs: [...saturdayLegs, ['meal-rail', 'teleport', 'oimachi'], ['rail', 'oimachi', ...shinjukuReturn]],
       },
       {
         label: '고테가에시 신주쿠 동쪽 출구점',
+        mealStop: 'gote',
         stops: [
           ...saturdayStops, ['shinjuku', '신주쿠역', 'sw'],
           ['gote', '고테가에시', 'w'], ['hotel', '숙소 복귀', 'nw'],
         ],
-        legs: [...saturdayLegs, ['rail', 'teleport', ...shinjukuReturn], ['walk', 'shinjuku', 'gote', 'hotel']],
+        legs: [...saturdayLegs, odaibaReturn, ['meal-walk', 'shinjuku', 'gote', 'hotel']],
       },
     ],
   },
@@ -159,28 +162,31 @@ const days = {
       },
       {
         label: '부타다이가쿠 신바시점',
+        mealStop: 'shimbashiButa',
         stops: [
           sundayStart, ['shimbashiButa', '부타다이가쿠 · 신바시', 'e'],
           ['spiral', '아오야마', 'e'], ['danton', '하라주쿠', 'nw'], ...sundayFinish,
         ],
         legs: [
-          sundayLegStart, ['rail', 'shinjuku3', 'shimbashi'],
-          ['walk', 'shimbashi', 'shimbashiButa', 'shimbashi'],
-          ['rail', 'shimbashi', 'aoyama1', 'omotesando'],
+          sundayLegStart, ['meal-rail', 'shinjuku3', 'shimbashi'],
+          ['meal-walk', 'shimbashi', 'shimbashiButa', 'shimbashi'],
+          ['meal-rail', 'shimbashi', 'aoyama1', 'omotesando'],
           ['walk', 'omotesando', 'spiral', ...shibuyaWalk], sundayLegReturn,
         ],
       },
       {
         label: '오비히로 부타동 이치방 이케부쿠로점',
+        mealStop: 'ikButa',
         stops: [
           sundayStart, ['ikButa', '부타동 이치방 · 이케부쿠로', 'ne'],
           ['beams', '하라주쿠 빔스', 'w'], ['spiral', '아오야마', 'e'], ...sundayFinish,
         ],
         legs: [
-          sundayLegStart, ['rail', 'shinjuku3', 'ikebukuro'],
-          ['walk', 'ikebukuro', 'ikButa', 'ikebukuro'],
-          ['rail', 'ikebukuro', 'shinjuku3', 'meiji'],
-          ['walk', 'meiji', 'beams', 'spiral', ...shibuyaWalk], sundayLegReturn,
+          sundayLegStart, ['meal-rail', 'shinjuku3', 'ikebukuro'],
+          ['meal-walk', 'ikebukuro', 'ikButa', 'ikebukuro'],
+          ['meal-rail', 'ikebukuro', 'shinjuku3', 'meiji'],
+          ['meal-walk', 'meiji', 'beams', 'spiral'],
+          ['walk', 'spiral', ...shibuyaWalk], sundayLegReturn,
         ],
       },
     ],
@@ -191,18 +197,20 @@ const days = {
     variants: [
       {
         label: '규카츠 모토무라 TOFROM 야에스점',
+        mealStop: 'motomura',
         stops: [...mondayStops, ['motomura', '규카츠 모토무라 · 야에스', 'se'], ...mondayFinish],
         legs: [
-          ...mondayStart, ['walk', 'yaesu', 'motomura', 'kyobashi'],
-          ['rail', ...ginzaLine], ...mondayEnd,
+          ...mondayStart, ['meal-walk', 'yaesu', 'motomura', 'kyobashi'],
+          ['meal-rail', ...ginzaLine.slice(0, -1)], ['rail', 'suehirocho', 'tawaramachi'], ...mondayEnd,
         ],
       },
       {
         label: '규카츠 이치니산 아키하바라점',
+        mealStop: 'ichinisan',
         stops: [...mondayStops, ['ichinisan', '규카츠 이치니산 · 아키하바라', 'w'], ...mondayFinish],
         legs: [
-          ...mondayStart, ['walk', 'yaesu', 'tokyo'], ['rail', 'tokyo', 'kanda', 'akihabara'],
-          ['walk', 'akihabara', 'ichinisan', 'suehirocho'],
+          ...mondayStart, ['walk', 'yaesu', 'tokyo'], ['meal-rail', 'tokyo', 'kanda', 'akihabara'],
+          ['meal-walk', 'akihabara', 'ichinisan', 'suehirocho'],
           ['rail', 'suehirocho', 'tawaramachi'], ...mondayEnd,
         ],
       },
@@ -239,9 +247,10 @@ const basemap = Object.fromEntries(Object.entries(packedBasemap).map(([frame, gr
   }))
 ]));
 
-function addSequence(itinerary, stops) {
-  itinerary.replaceChildren(...stops.map(([, label], index) => {
+function addSequence(itinerary, { stops, mealStop }) {
+  itinerary.replaceChildren(...stops.map(([key, label], index) => {
     const item = document.createElement('li');
+    item.classList.toggle('is-meal', key === mealStop);
     const number = document.createElement('span');
     number.className = 'route-map-step';
     number.setAttribute('aria-hidden', 'true');
@@ -258,7 +267,7 @@ function addSequence(itinerary, stops) {
   }));
 }
 
-function addDirection(layer, pairs) {
+function addDirection(layer, pairs, highlighted) {
   const candidates = pairs.slice(1).map((end, index) => {
     const start = pairs[index];
     return {start, end, distance: Math.hypot(end[0] - start[0], end[1] - start[1])};
@@ -269,7 +278,7 @@ function addDirection(layer, pairs) {
   const x = start[0] + (end[0] - start[0]) * 0.52;
   const y = start[1] + (end[1] - start[1]) * 0.52;
   const angle = Math.atan2(end[1] - start[1], end[0] - start[0]) * 180 / Math.PI;
-  layer.append('path').attr('class', 'direction').attr('d', 'M-5,-5 L6,0 L-5,5 Z')
+  layer.append('path').attr('class', highlighted ? 'direction is-meal' : 'direction').attr('d', 'M-5,-5 L6,0 L-5,5 Z')
     .attr('transform', 'translate(' + x + ',' + y + ') rotate(' + angle + ')');
 }
 
@@ -278,6 +287,26 @@ const orientations = {
   se: [10, 21, 'start'], s: [0, 24, 'middle'], sw: [-11, 20, 'end'],
   w: [-16, 4, 'end'], nw: [-11, -12, 'end']
 };
+
+function positionMealMarker(marker, otherMarkers, width, height) {
+  const overlaps = ([x, y]) => otherMarkers.some(({ xy: [ox, oy], numbers }) =>
+    Math.abs(x - ox) < (numbers.length > 1 ? 27 : 23) && Math.abs(y - oy) < 23
+  );
+  if (!overlaps(marker.xy)) return;
+  const [x, y] = marker.xy;
+  const preferred = [marker.direction, 'e', 'w', 'se', 'ne', 'sw', 'nw', 's', 'n'];
+  for (const direction of new Set(preferred)) {
+    const [dx, dy] = orientations[direction];
+    const scale = 32 / Math.hypot(dx, dy);
+    const candidate = [x + dx * scale, y + dy * scale];
+    if (candidate[0] < 13 || candidate[0] > width - 13 || candidate[1] < 13 ||
+        candidate[1] > height - 13 || overlaps(candidate)) continue;
+    marker.anchor = marker.xy;
+    marker.xy = candidate;
+    return;
+  }
+}
+
 function placeLabel(label, x, y, preferred, width, height, blocked, fontSize) {
   const chars = [...label.text()];
   const labelWidth = chars.reduce((sum, char) => sum + (/[^\u0000-\u00ff]/.test(char) ? 1 : 0.61), 0) * fontSize;
@@ -300,7 +329,7 @@ function placeLabel(label, x, y, preferred, width, height, blocked, fontSize) {
   label.remove();
 }
 
-function drawMap(element, frame, data, showAirport = false) {
+function drawMap(element, frame, data, { showAirport = false, frameLegs = data.legs } = {}) {
   const { width, height } = element.getBoundingClientRect();
   if (width < 1 || height < 1) return;
   const svg = select(element).attr('viewBox', [0, 0, width, height]);
@@ -308,7 +337,7 @@ function drawMap(element, frame, data, showAirport = false) {
   const names = data.stops.map(([, label]) => label);
   svg.attr('aria-label', names.join(' → ') + ' 이동 개략도');
   svg.append('title').text(names.join(' → '));
-  const coordinates = data.legs.flatMap(([, ...keys]) => keys.map(key => points[key]));
+  const coordinates = frameLegs.flatMap(([, ...keys]) => keys.map(key => points[key]));
   const padX = showAirport ? (width < 430 ? 54 : 80) : (width < 430 ? 35 : 78);
   const padY = showAirport ? 31 : 39;
   const longitude = coordinates.map(point => point[0]);
@@ -329,16 +358,21 @@ function drawMap(element, frame, data, showAirport = false) {
 
   const legs = svg.append('g').attr('aria-hidden', 'true');
   const path = line();
-  const projectedLegs = data.legs.map(([mode, ...keys]) => [mode, keys.map(key => projection(points[key]))]);
-  for (const [mode, pairs] of projectedLegs) {
+  const projectedLegs = data.legs.map(([kind, ...keys]) => ({
+    mode: kind.replace('meal-', ''),
+    highlighted: kind.startsWith('meal-'),
+    pairs: keys.map(key => projection(points[key])),
+  })).sort((a, b) => Number(a.highlighted) - Number(b.highlighted));
+  for (const { mode, pairs } of projectedLegs) {
     legs.append('path').attr('class', 'line ' + mode + '-base').attr('d', path(pairs));
   }
-  for (const [mode, pairs] of projectedLegs) {
-    legs.append('path').attr('class', 'line ' + mode).attr('d', path(pairs));
+  for (const { mode, pairs, highlighted } of projectedLegs) {
+    const classes = ['line', mode, highlighted ? 'is-meal' : ''].join(' ').trim();
+    legs.append('path').attr('class', classes).attr('d', path(pairs));
   }
   if (showAirport || frame === 'city') {
-    for (const [mode, pairs] of projectedLegs) {
-      if (mode === 'rail') addDirection(legs, pairs);
+    for (const { mode, pairs, highlighted } of projectedLegs) {
+      if (mode === 'rail') addDirection(legs, pairs, highlighted);
     }
   }
 
@@ -348,26 +382,34 @@ function drawMap(element, frame, data, showAirport = false) {
     if (markers.has(key)) {
       markers.get(key).numbers.push(index + 1);
     } else {
-      markers.set(key, { label, direction, numbers: [index + 1], xy: projection(points[key]) });
+      markers.set(key, { label, direction, selected: key === data.mealStop, numbers: [index + 1], xy: projection(points[key]) });
     }
   });
-  const markerList = [...markers.values()];
+  const markerList = [...markers.values()].sort((a, b) => Number(a.selected) - Number(b.selected));
+  const mealMarker = markers.get(data.mealStop);
+  if (mealMarker) positionMealMarker(mealMarker, markerList.filter(marker => !marker.selected), width, height);
   const blocked = markerList.map(({xy: [x,y], numbers}) => [x - (numbers.length > 1 ? 18 : 12), y - 12, x + (numbers.length > 1 ? 18 : 12), y + 12]);
+  if (mealMarker?.anchor) {
+    marks.append('line').attr('class', 'meal-leader')
+      .attr('x1', mealMarker.anchor[0]).attr('y1', mealMarker.anchor[1])
+      .attr('x2', mealMarker.xy[0]).attr('y2', mealMarker.xy[1]);
+  }
   for (const mark of markerList) {
     const [x, y] = mark.xy;
     if (showAirport) {
       marks.append('circle').attr('class', 'stop').attr('cx', x).attr('cy', y).attr('r', 5.5);
     } else {
       const pillWidth = mark.numbers.length > 1 ? 32 : 22;
-      marks.append('rect').attr('class', 'stop').attr('x', x - pillWidth / 2).attr('y', y - 11)
+      marks.append('rect').attr('class', mark.selected ? 'stop is-meal' : 'stop').attr('x', x - pillWidth / 2).attr('y', y - 11)
         .attr('width', pillWidth).attr('height', 22).attr('rx', 11);
       marks.append('text').attr('class', 'stop-index').attr('x', x).attr('y', y)
         .attr('text-anchor', 'middle').attr('dominant-baseline', 'central').text(mark.numbers.join('·'));
     }
   }
   if (showAirport || width >= 440) {
-    for (const {label, direction, xy: [x, y]} of markerList) {
-      placeLabel(marks.append('text').attr('class', 'stop-label').text(label),
+    const labelOrder = [...markerList].sort((a, b) => Number(b.selected) - Number(a.selected));
+    for (const {label, direction, selected, xy: [x, y]} of labelOrder) {
+      placeLabel(marks.append('text').attr('class', selected ? 'stop-label is-meal' : 'stop-label').text(label),
         x, y, direction, width, height, blocked, 13);
     }
   }
@@ -383,7 +425,7 @@ function drawAirport(svg, inbound) {
   drawMap(svg, 'region', {
     stops: inbound ? [narita, shinjuku] : [shinjuku, narita],
     legs: [['rail', ...(inbound ? [...airportStops].reverse() : airportStops)]],
-  }, true);
+  }, { showAirport: true });
 }
 
 function mountMap(disclosure) {
@@ -392,6 +434,7 @@ function mountMap(disclosure) {
   const airport = disclosure.querySelector('.route-map-airport');
   const options = disclosure.querySelector('.route-map-options');
   const itinerary = disclosure.querySelector('.route-map-stops');
+  const legend = disclosure.querySelector('.route-map-legend');
   const meal = options.querySelector('select');
   const airportMap = airport.querySelector('svg');
 
@@ -402,10 +445,18 @@ function mountMap(disclosure) {
     return;
   }
 
+  const frameLegs = day.variants?.flatMap(variant => variant.legs) || day.legs;
+  let mealLegend;
   if (day.variants) {
     options.hidden = false;
     options.querySelector('label').textContent = day.meal;
     day.variants.forEach(({label}, index) => meal.add(new Option(label, index)));
+    mealLegend = document.createElement('span');
+    const swatch = document.createElement('i');
+    swatch.className = 'route-map-key is-meal';
+    swatch.setAttribute('aria-hidden', 'true');
+    mealLegend.append(swatch, '선택한 식당 경유');
+    legend.insertBefore(mealLegend, legend.lastElementChild);
   }
 
   if (day.airport) {
@@ -419,12 +470,14 @@ function mountMap(disclosure) {
 
   function renderMap() {
     if (!disclosure.open) return;
-    drawMap(map, day.base, currentRoute());
+    drawMap(map, day.base, currentRoute(), { frameLegs });
     if (day.airport) drawAirport(airportMap, day.airport.inbound);
   }
 
   function updateRoute() {
-    addSequence(itinerary, currentRoute().stops);
+    const route = currentRoute();
+    addSequence(itinerary, route);
+    if (mealLegend) mealLegend.hidden = !route.mealStop;
     renderMap();
   }
 

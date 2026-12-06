@@ -1,4 +1,5 @@
 .route-map {
+  --meal-route: #793dac;
   margin: 14px 0 4px;
   border-bottom: 1px solid var(--line);
 }
@@ -108,6 +109,10 @@
   border-top: 3px dotted var(--accent);
 }
 
+.route-map-key.is-meal {
+  border-top: 5px solid var(--meal-route);
+}
+
 .route-map-stops {
   list-style: none;
   padding: 0;
@@ -132,6 +137,15 @@
   color: #fffefa;
   font-size: 12px;
   font-weight: 700;
+}
+
+.route-map-stops .is-meal {
+  color: var(--meal-route);
+  font-weight: 700;
+}
+
+.route-map-stops .is-meal .route-map-step {
+  background: var(--meal-route);
 }
 
 .route-map-arrow,
@@ -166,6 +180,12 @@
 }
 
 .route-map svg .direction { fill: var(--sea); stroke: #fffefa; stroke-width: 1px; }
+.route-map svg .line.is-meal { stroke: var(--meal-route); stroke-width: 5px; }
+.route-map svg .line.walk.is-meal { stroke-dasharray: 1 7px; }
+.route-map svg .meal-leader { stroke: var(--meal-route); stroke-width: 1.5px; }
+.route-map svg .stop.is-meal,
+.route-map svg .stop-label.is-meal,
+.route-map svg .direction.is-meal { fill: var(--meal-route); }
 
 @media (max-width: 480px) {
   .route-map-options {
