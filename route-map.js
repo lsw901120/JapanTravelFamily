@@ -1,0 +1,441 @@
+import packedBasemap from './route-map-geometry.js';
+
+const points = {
+  shinjuku: [139.70055, 35.69050],
+  hotel: [139.70834, 35.69720],
+  maruetsu: [139.70857, 35.69594],
+  unatoto: [139.69576, 35.69142],
+  lumine: [139.70115, 35.68969],
+  shinjuku3: [139.70424, 35.69113],
+  higashi: [139.70768, 35.69894],
+  narita: [140.38740, 35.77287],
+  chiba: [140.11382, 35.61344],
+  yotsukaido: [140.16517, 35.66378],
+  naritaTown: [140.31483, 35.77702],
+  shinagawa: [139.73876, 35.62848],
+  yotsuya: [139.73065, 35.68605],
+  iidabashi: [139.74502, 35.70189],
+  ueno: [139.77398, 35.70792],
+  uenoStation: [139.77708, 35.71374],
+  tawaramachi: [139.79075, 35.70983],
+  asakusa: [139.79553, 35.71340],
+  azuma: [139.79797, 35.71046],
+  honjo: [139.80486, 35.70863],
+  oshiage: [139.81330, 35.70993],
+  solamachi: [139.81073, 35.71020],
+  shimbashi: [139.75857, 35.66568],
+  shiodome: [139.76010, 35.66290],
+  ningyocho: [139.78230, 35.68643],
+  shimbashiButa: [139.75721, 35.66629],
+  oimachi: [139.73473, 35.60603],
+  gote: [139.70152, 35.69304],
+  motomura: [139.76964, 35.68048],
+  akihabara: [139.77308, 35.69862],
+  ichinisan: [139.77074, 35.70306],
+  shibaura: [139.75790, 35.63990],
+  daiba: [139.77199, 35.62581],
+  divercity: [139.77554, 35.62504],
+  odaiba: [139.77148, 35.62753],
+  teleport: [139.77878, 35.62732],
+  osaki: [139.72850, 35.61942],
+  ebisu: [139.70990, 35.64669],
+  shibuya: [139.70241, 35.65897],
+  coco: [139.69931, 35.65863],
+  parco: [139.69897, 35.66200],
+  illumination: [139.69715, 35.66610],
+  ikebukuro: [139.71107, 35.72812],
+  ikButa: [139.71966, 35.72949],
+  meiji: [139.70324, 35.66898],
+  danton: [139.70387, 35.66457],
+  beams: [139.70737, 35.67178],
+  spiral: [139.71243, 35.66532],
+  omotesando: [139.71238, 35.66523],
+  aoyama1: [139.72424, 35.67273],
+  tokyo: [139.76669, 35.68128],
+  yaesu: [139.76923, 35.68040],
+  kyobashi: [139.77019, 35.67695],
+  nihonbashi: [139.77389, 35.68213],
+  mitsukoshimae: [139.77316, 35.68485],
+  kanda: [139.77083, 35.69113],
+  suehirocho: [139.77130, 35.70384],
+  kappabashi: [139.78817, 35.71419],
+  ginzaStation: [139.76311, 35.67285],
+  itoya: [139.76689, 35.67397],
+  hyotanya: [139.76536, 35.66901],
+  yurakucho: [139.76291, 35.67513],
+  marunouchi: [139.76270, 35.67973],
+};
+const airportStops = ['shinjuku', 'shibuya', 'shinagawa', 'tokyo', 'chiba', 'yotsukaido', 'naritaTown', 'narita'];
+const shibuyaWalk = ['danton', 'parco', 'illumination', 'coco', 'shibuya'];
+const saturdayStops = [
+  ['hotel', '히가시신주쿠', 'nw'],
+  ['ueno', '우에노·우나토토', 'sw'],
+  ['asakusa', '아사쿠사', 'n'],
+  ['solamachi', '소라마치', 'ne'],
+  ['odaiba', '오다이바', 'ne'],
+];
+const saturdayLegs = [
+  ['walk', 'hotel', 'higashi'],
+  ['rail', 'higashi', 'iidabashi', 'ueno'],
+  ['walk', 'ueno', 'uenoStation'],
+  ['rail', 'uenoStation', 'tawaramachi'],
+  ['walk', 'tawaramachi', 'asakusa', 'azuma', 'honjo'],
+  ['rail', 'honjo', 'oshiage'],
+  ['walk', 'oshiage', 'solamachi', 'oshiage'],
+  ['rail', 'oshiage', 'honjo', 'azuma', 'ningyocho', 'nihonbashi', 'shimbashi', 'shiodome', 'shibaura', 'daiba'],
+  ['walk', 'daiba', 'divercity', 'odaiba', 'teleport'],
+];
+const shinjukuReturn = ['osaki', 'ebisu', 'shibuya', 'shinjuku'];
+const returnStop = ['shinjuku', '신주쿠 복귀', 'sw'];
+const sundayStart = ['shinjuku', '신주쿠', 'nw'];
+const sundayFinish = [['parco', '시부야', 'sw'], ['coco', '코코카라', 'sw'], returnStop];
+const sundayLegStart = ['walk', 'shinjuku', 'shinjuku3'];
+const sundayLegReturn = ['rail', 'shibuya', 'shinjuku'];
+const mondayStops = [
+  ['shinjuku', '신주쿠', 'w'], ['tokyo', '도쿄역·야에스', 'e'],
+];
+const mondayFinish = [
+  ['kappabashi', '갓파바시', 'ne'], ['itoya', '긴자', 'se'],
+  ['marunouchi', '마루노우치', 'nw'], returnStop,
+];
+const mondayStart = [
+  ['rail', 'shinjuku', 'yotsuya', 'iidabashi', 'kanda', 'tokyo'],
+  ['walk', 'tokyo', 'yaesu'],
+];
+const ginzaLine = ['kyobashi', 'nihonbashi', 'mitsukoshimae', 'kanda', 'suehirocho', 'tawaramachi'];
+const mondayEnd = [
+  ['walk', 'tawaramachi', 'kappabashi', 'tawaramachi'],
+  ['rail', ...[...ginzaLine].reverse(), 'ginzaStation'],
+  ['walk', 'ginzaStation', 'itoya', 'hyotanya', 'yurakucho', 'marunouchi', 'tokyo'],
+  ['rail', 'tokyo', 'kanda', 'iidabashi', 'yotsuya', 'shinjuku'],
+];
+
+const days = {
+  1: {
+    base: 'local',
+    stops: [
+      ['shinjuku', 'JR 신주쿠역', 'sw'], ['hotel', '숙소', 'ne'], ['unatoto', '우나토토', 'nw'],
+      ['lumine', '루미네 2', 'se'], ['shinjuku3', '신주쿠산초메', 'se'],
+      ['maruetsu', '마루에츠', 'e'], ['hotel', '숙소 복귀', 'ne'],
+    ],
+    legs: [['walk', 'shinjuku', 'hotel', 'unatoto', 'lumine', 'shinjuku3', 'maruetsu', 'hotel']],
+    airport: {time: '14:23 → 15:41', inbound: true},
+  },
+  2: {
+    base: 'city',
+    meal: '저녁 후보',
+    variants: [
+      {
+        label: '선택 안 함',
+        stops: [...saturdayStops, returnStop],
+        legs: [...saturdayLegs, ['rail', 'teleport', ...shinjukuReturn]],
+      },
+      {
+        label: '보테쥬 아트레 오이마치점',
+        stops: [...saturdayStops, ['oimachi', '보테쥬 · 오이마치', 's'], returnStop],
+        legs: [...saturdayLegs, ['rail', 'teleport', 'oimachi'], ['rail', 'oimachi', ...shinjukuReturn]],
+      },
+      {
+        label: '고테가에시 신주쿠 동쪽 출구점',
+        stops: [
+          ...saturdayStops, ['shinjuku', '신주쿠역', 'sw'],
+          ['gote', '고테가에시', 'w'], ['hotel', '숙소 복귀', 'nw'],
+        ],
+        legs: [...saturdayLegs, ['rail', 'teleport', ...shinjukuReturn], ['walk', 'shinjuku', 'gote', 'hotel']],
+      },
+    ],
+  },
+  3: {
+    base: 'city',
+    meal: '점심 후보',
+    variants: [
+      {
+        label: '선택 안 함',
+        stops: [sundayStart, ['spiral', '아오야마', 'e'], ['danton', '하라주쿠', 'nw'], ...sundayFinish],
+        legs: [
+          sundayLegStart, ['rail', 'shinjuku3', 'omotesando'],
+          ['walk', 'omotesando', 'spiral', ...shibuyaWalk], sundayLegReturn,
+        ],
+      },
+      {
+        label: '부타다이가쿠 신바시점',
+        stops: [
+          sundayStart, ['shimbashiButa', '부타다이가쿠 · 신바시', 'e'],
+          ['spiral', '아오야마', 'e'], ['danton', '하라주쿠', 'nw'], ...sundayFinish,
+        ],
+        legs: [
+          sundayLegStart, ['rail', 'shinjuku3', 'shimbashi'],
+          ['walk', 'shimbashi', 'shimbashiButa', 'shimbashi'],
+          ['rail', 'shimbashi', 'aoyama1', 'omotesando'],
+          ['walk', 'omotesando', 'spiral', ...shibuyaWalk], sundayLegReturn,
+        ],
+      },
+      {
+        label: '오비히로 부타동 이치방 이케부쿠로점',
+        stops: [
+          sundayStart, ['ikButa', '부타동 이치방 · 이케부쿠로', 'ne'],
+          ['beams', '하라주쿠 빔스', 'w'], ['spiral', '아오야마', 'e'], ...sundayFinish,
+        ],
+        legs: [
+          sundayLegStart, ['rail', 'shinjuku3', 'ikebukuro'],
+          ['walk', 'ikebukuro', 'ikButa', 'ikebukuro'],
+          ['rail', 'ikebukuro', 'shinjuku3', 'meiji'],
+          ['walk', 'meiji', 'beams', 'spiral', ...shibuyaWalk], sundayLegReturn,
+        ],
+      },
+    ],
+  },
+  4: {
+    base: 'city',
+    meal: '점심 후보',
+    variants: [
+      {
+        label: '규카츠 모토무라 TOFROM 야에스점',
+        stops: [...mondayStops, ['motomura', '규카츠 모토무라 · 야에스', 'se'], ...mondayFinish],
+        legs: [
+          ...mondayStart, ['walk', 'yaesu', 'motomura', 'kyobashi'],
+          ['rail', ...ginzaLine], ...mondayEnd,
+        ],
+      },
+      {
+        label: '규카츠 이치니산 아키하바라점',
+        stops: [...mondayStops, ['ichinisan', '규카츠 이치니산 · 아키하바라', 'w'], ...mondayFinish],
+        legs: [
+          ...mondayStart, ['walk', 'yaesu', 'tokyo'], ['rail', 'tokyo', 'kanda', 'akihabara'],
+          ['walk', 'akihabara', 'ichinisan', 'suehirocho'],
+          ['rail', 'suehirocho', 'tawaramachi'], ...mondayEnd,
+        ],
+      },
+    ],
+  },
+  5: {
+    base: 'local',
+    stops: [['maruetsu', '마루에츠', 'e'], ['hotel', '숙소', 'ne'], ['shinjuku', 'JR 신주쿠역', 'sw']],
+    legs: [['walk', 'maruetsu', 'hotel', 'shinjuku']],
+    airport: {time: '10:09 → 11:23', inbound: false},
+  },
+};
+
+const { select, geoMercator, geoPath, line } = window.d3 || {};
+
+function unpackLine(values) {
+  const result = [];
+  let x = 0;
+  let y = 0;
+  for (let i = 0; i < values.length; i += 2) {
+    x += values[i];
+    y += values[i + 1];
+    result.push([139 + x / 100000, 35 + y / 100000]);
+  }
+  return result;
+}
+
+const basemap = Object.fromEntries(Object.entries(packedBasemap).map(([frame, groups]) => [
+  frame, Object.fromEntries(Object.entries(groups).map(([layer, parts]) => {
+    const polygons = layer === 'water' || layer === 'park';
+    return [layer, polygons
+      ? {type: 'MultiPolygon', coordinates: parts.map(polygon => polygon.map(unpackLine))}
+      : {type: 'MultiLineString', coordinates: parts.map(unpackLine)}];
+  }))
+]));
+
+function addSequence(itinerary, stops) {
+  itinerary.replaceChildren(...stops.map(([, label], index) => {
+    const item = document.createElement('li');
+    const number = document.createElement('span');
+    number.className = 'route-map-step';
+    number.setAttribute('aria-hidden', 'true');
+    number.textContent = index + 1;
+    if (index > 0) {
+      const arrow = document.createElement('span');
+      arrow.className = 'route-map-arrow';
+      arrow.setAttribute('aria-hidden', 'true');
+      arrow.textContent = '→';
+      item.append(arrow);
+    }
+    item.append(number, document.createTextNode(label));
+    return item;
+  }));
+}
+
+function addDirection(layer, pairs) {
+  const candidates = pairs.slice(1).map((end, index) => {
+    const start = pairs[index];
+    return {start, end, distance: Math.hypot(end[0] - start[0], end[1] - start[1])};
+  });
+  const best = candidates.sort((a, b) => b.distance - a.distance)[0];
+  if (!best || best.distance < 52) return;
+  const { start, end } = best;
+  const x = start[0] + (end[0] - start[0]) * 0.52;
+  const y = start[1] + (end[1] - start[1]) * 0.52;
+  const angle = Math.atan2(end[1] - start[1], end[0] - start[0]) * 180 / Math.PI;
+  layer.append('path').attr('class', 'direction').attr('d', 'M-5,-5 L6,0 L-5,5 Z')
+    .attr('transform', 'translate(' + x + ',' + y + ') rotate(' + angle + ')');
+}
+
+const orientations = {
+  n: [0, -17, 'middle'], ne: [11, -12, 'start'], e: [16, 4, 'start'],
+  se: [10, 21, 'start'], s: [0, 24, 'middle'], sw: [-11, 20, 'end'],
+  w: [-16, 4, 'end'], nw: [-11, -12, 'end']
+};
+function placeLabel(label, x, y, preferred, width, height, blocked, fontSize) {
+  const chars = [...label.text()];
+  const labelWidth = chars.reduce((sum, char) => sum + (/[^\u0000-\u00ff]/.test(char) ? 1 : 0.61), 0) * fontSize;
+  const order = [preferred, 'ne', 'sw', 'nw', 'se', 'n', 's', 'e', 'w'];
+  for (const direction of new Set(order)) {
+    const [dx, dy, anchor] = orientations[direction];
+    const tx = x + dx;
+    const ty = y + dy;
+    const left = tx - (anchor === 'middle' ? labelWidth / 2 : anchor === 'end' ? labelWidth : 0);
+    const candidate = [left - 3, ty - fontSize - 1, left + labelWidth + 3, ty + 4];
+    if (candidate[0] < 4 || candidate[1] < 4 || candidate[2] > width - 4 || candidate[3] > height - 4) continue;
+    if (blocked.some(box =>
+      box[0] < candidate[2] && box[2] > candidate[0] &&
+      box[1] < candidate[3] && box[3] > candidate[1]
+    )) continue;
+    blocked.push(candidate);
+    label.attr('x', tx).attr('y', ty).attr('text-anchor', anchor);
+    return;
+  }
+  label.remove();
+}
+
+function drawMap(element, frame, data, showAirport = false) {
+  const { width, height } = element.getBoundingClientRect();
+  if (width < 1 || height < 1) return;
+  const svg = select(element).attr('viewBox', [0, 0, width, height]);
+  svg.selectAll('*').remove();
+  const names = data.stops.map(([, label]) => label);
+  svg.attr('aria-label', names.join(' → ') + ' 이동 개략도');
+  svg.append('title').text(names.join(' → '));
+  const coordinates = data.legs.flatMap(([, ...keys]) => keys.map(key => points[key]));
+  const padX = showAirport ? (width < 430 ? 54 : 80) : (width < 430 ? 35 : 78);
+  const padY = showAirport ? 31 : 39;
+  const longitude = coordinates.map(point => point[0]);
+  const latitude = coordinates.map(point => point[1]);
+  const lonMargin = frame === 'local' ? 0.0019 : 0.007;
+  const latMargin = frame === 'local' ? 0.0016 : 0.005;
+  const fit = {type: 'MultiPoint', coordinates: [
+    [Math.min(...longitude) - lonMargin, Math.min(...latitude) - latMargin],
+    [Math.max(...longitude) + lonMargin, Math.max(...latitude) + latMargin]
+  ]};
+  const projection = geoMercator().fitExtent([[padX, padY], [width - padX, height - padY]], fit)
+    .clipExtent([[0, 0], [width, height]]);
+  const mapPath = geoPath(projection);
+  const base = svg.append('g').attr('aria-hidden', 'true');
+  for (const name of ['park', 'water', 'river', 'road']) {
+    base.append('path').attr('class', name).attr('d', mapPath(basemap[frame][name]));
+  }
+
+  const legs = svg.append('g').attr('aria-hidden', 'true');
+  const path = line();
+  const projectedLegs = data.legs.map(([mode, ...keys]) => [mode, keys.map(key => projection(points[key]))]);
+  for (const [mode, pairs] of projectedLegs) {
+    legs.append('path').attr('class', 'line ' + mode + '-base').attr('d', path(pairs));
+  }
+  for (const [mode, pairs] of projectedLegs) {
+    legs.append('path').attr('class', 'line ' + mode).attr('d', path(pairs));
+  }
+  if (showAirport || frame === 'city') {
+    for (const [mode, pairs] of projectedLegs) {
+      if (mode === 'rail') addDirection(legs, pairs);
+    }
+  }
+
+  const marks = svg.append('g').attr('aria-hidden', 'true');
+  const markers = new Map();
+  data.stops.forEach(([key, label, direction], index) => {
+    if (markers.has(key)) {
+      markers.get(key).numbers.push(index + 1);
+    } else {
+      markers.set(key, { label, direction, numbers: [index + 1], xy: projection(points[key]) });
+    }
+  });
+  const markerList = [...markers.values()];
+  const blocked = markerList.map(({xy: [x,y], numbers}) => [x - (numbers.length > 1 ? 18 : 12), y - 12, x + (numbers.length > 1 ? 18 : 12), y + 12]);
+  for (const mark of markerList) {
+    const [x, y] = mark.xy;
+    if (showAirport) {
+      marks.append('circle').attr('class', 'stop').attr('cx', x).attr('cy', y).attr('r', 5.5);
+    } else {
+      const pillWidth = mark.numbers.length > 1 ? 32 : 22;
+      marks.append('rect').attr('class', 'stop').attr('x', x - pillWidth / 2).attr('y', y - 11)
+        .attr('width', pillWidth).attr('height', 22).attr('rx', 11);
+      marks.append('text').attr('class', 'stop-index').attr('x', x).attr('y', y)
+        .attr('text-anchor', 'middle').attr('dominant-baseline', 'central').text(mark.numbers.join('·'));
+    }
+  }
+  if (showAirport || width >= 440) {
+    for (const {label, direction, xy: [x, y]} of markerList) {
+      placeLabel(marks.append('text').attr('class', 'stop-label').text(label),
+        x, y, direction, width, height, blocked, 13);
+    }
+  }
+  if (!showAirport) {
+    marks.append('text').attr('class', 'north').attr('x', width - 13).attr('y', 20)
+      .attr('text-anchor', 'end').text('↑ 북');
+  }
+}
+
+function drawAirport(svg, inbound) {
+  const shinjuku = ['shinjuku', '신주쿠역', 's'];
+  const narita = ['narita', '나리타 T2·3역', 'n'];
+  drawMap(svg, 'region', {
+    stops: inbound ? [narita, shinjuku] : [shinjuku, narita],
+    legs: [['rail', ...(inbound ? [...airportStops].reverse() : airportStops)]],
+  }, true);
+}
+
+function mountMap(disclosure) {
+  const day = days[disclosure.dataset.routeDay];
+  const map = disclosure.querySelector('.route-map-main');
+  const airport = disclosure.querySelector('.route-map-airport');
+  const options = disclosure.querySelector('.route-map-options');
+  const itinerary = disclosure.querySelector('.route-map-stops');
+  const meal = options.querySelector('select');
+  const airportMap = airport.querySelector('svg');
+
+  if (!select) {
+    const fallback = document.createElement('p');
+    fallback.textContent = '동선 지도를 불러올 수 없어요. 아래 시간표에서 이동 경로를 확인할 수 있어요.';
+    disclosure.querySelector('.route-map-body').replaceChildren(fallback);
+    return;
+  }
+
+  if (day.variants) {
+    options.hidden = false;
+    options.querySelector('label').textContent = day.meal;
+    day.variants.forEach(({label}, index) => meal.add(new Option(label, index)));
+  }
+
+  if (day.airport) {
+    airport.hidden = false;
+    airport.querySelector('.route-map-airport-time').textContent = day.airport.time;
+  }
+
+  function currentRoute() {
+    return day.variants?.[meal.value] || day;
+  }
+
+  function renderMap() {
+    if (!disclosure.open) return;
+    drawMap(map, day.base, currentRoute());
+    if (day.airport) drawAirport(airportMap, day.airport.inbound);
+  }
+
+  function updateRoute() {
+    addSequence(itinerary, currentRoute().stops);
+    renderMap();
+  }
+
+  disclosure.addEventListener('toggle', renderMap);
+  meal.addEventListener('change', updateRoute);
+  let frame = 0;
+  new ResizeObserver(() => {
+    cancelAnimationFrame(frame);
+    if (disclosure.open) frame = requestAnimationFrame(renderMap);
+  }).observe(map);
+  updateRoute();
+}
+
+document.querySelectorAll('.route-map[data-route-day]').forEach(mountMap);

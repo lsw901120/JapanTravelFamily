@@ -1,0 +1,192 @@
+.route-map {
+  margin: 14px 0 4px;
+  border-bottom: 1px solid var(--line);
+}
+
+.route-map summary {
+  padding: 8px 4px 12px;
+  color: var(--sea);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.route-map summary:focus-visible,
+.route-map select:focus-visible {
+  outline: 3px solid #dc743f;
+  outline-offset: 2px;
+}
+
+.route-map-body {
+  display: grid;
+  gap: 10px;
+  padding-bottom: 14px;
+}
+
+.route-map [hidden] {
+  display: none;
+}
+
+.route-map-options,
+.route-map-legend,
+.route-map-stops {
+  display: flex;
+  gap: 7px 14px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.route-map-options label {
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.route-map-options select {
+  min-height: 44px;
+  max-width: 100%;
+  padding: 5px 10px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: var(--paper);
+  font: inherit;
+  color: var(--ink);
+}
+
+.route-map figure {
+  margin: 0;
+}
+
+.route-map svg {
+  display: block;
+  width: 100%;
+  background: #efeee6;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.route-map-main {
+  height: clamp(270px, 47vw, 370px);
+}
+
+.route-map-airport svg {
+  height: 126px;
+}
+
+.route-map .route-map-airport h3 {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  margin-bottom: 6px;
+  font-size: 15px;
+  letter-spacing: normal;
+}
+
+.route-map-airport-time {
+  font-variant-numeric: tabular-nums;
+  color: var(--sea);
+}
+
+.route-map-legend,
+.route-map-credits {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.route-map-legend {
+  margin-top: 6px;
+}
+
+.route-map-key {
+  display: inline-block;
+  width: 20px;
+  margin-right: 5px;
+  border-top: 3px solid var(--sea);
+  vertical-align: middle;
+}
+
+.route-map-key.is-walk {
+  border-top: 3px dotted var(--accent);
+}
+
+.route-map-stops {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  gap: 5px 8px;
+  font-size: 14px;
+}
+
+.route-map-stops li {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.route-map-step {
+  display: inline-grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--sea);
+  color: #fffefa;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.route-map-arrow,
+.route-map-credits {
+  color: var(--muted);
+}
+
+.route-map-credits {
+  text-align: right;
+}
+
+.route-map svg .water { fill: #c9dce0; }
+.route-map svg .park { fill: #dce6d6; }
+.route-map svg .river { fill: none; stroke: #b9d0d3; stroke-width: 1.3px; }
+.route-map svg .road { fill: none; stroke: #d5d3c6; stroke-width: 0.8px; }
+.route-map svg .line { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.route-map svg .rail { stroke: var(--sea); stroke-width: 3.5px; }
+.route-map svg .walk { stroke: var(--accent); stroke-width: 3.4px; stroke-dasharray: 1 5.5; }
+.route-map svg .rail-base { stroke: #fffefa; stroke-width: 6px; }
+.route-map svg .walk-base { stroke: #fffefa; stroke-width: 5px; stroke-dasharray: 1 5.5; }
+.route-map svg .stop { fill: var(--sea); stroke: #fffefa; stroke-width: 2px; }
+.route-map svg .stop-index { fill: #fffefa; font-size: 12px; font-weight: 700; }
+.route-map svg .stop-label,
+.route-map svg .north {
+  fill: var(--ink);
+  stroke: #efeee6;
+  stroke-width: 3px;
+  paint-order: stroke;
+  stroke-linejoin: round;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.route-map svg .direction { fill: var(--sea); stroke: #fffefa; stroke-width: 1px; }
+
+@media (max-width: 480px) {
+  .route-map-options {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+@media print {
+  .route-map:not([open]) {
+    display: none;
+  }
+
+  .route-map[open] {
+    break-inside: avoid;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  .route-map summary,
+  .route-map-options {
+    display: none;
+  }
+}
