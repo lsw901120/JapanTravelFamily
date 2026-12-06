@@ -26,6 +26,11 @@ const points = {
   shimbashi: [139.75857, 35.66568],
   shiodome: [139.76010, 35.66290],
   ningyocho: [139.78230, 35.68643],
+  ogawa: [139.78220, 35.68748],
+  higashiNihombashi: [139.78495, 35.69209],
+  asakusabashi: [139.78631, 35.69739],
+  kuramae: [139.79242, 35.70552],
+  asakusaStation: [139.79656, 35.70896],
   shimbashiButa: [139.75721, 35.66629],
   oimachi: [139.73473, 35.60603],
   gote: [139.70152, 35.69304],
@@ -104,8 +109,9 @@ const mondayStart = [
   ['walk', 'tokyo', 'yaesu'],
 ];
 const ginzaLine = ['kyobashi', 'nihonbashi', 'mitsukoshimae', 'kanda', 'suehirocho', 'tawaramachi'];
+const kappabashiFromTawaramachi = ['walk', 'tawaramachi', 'kappabashi'];
 const mondayEnd = [
-  ['walk', 'tawaramachi', 'kappabashi', 'tawaramachi'],
+  ['walk', 'kappabashi', 'tawaramachi'],
   ['rail', ...[...ginzaLine].reverse(), 'ginzaStation'],
   ['walk', 'ginzaStation', 'itoya', 'hyotanya', 'yurakucho', 'marunouchi', 'tokyo'],
   ['rail', 'tokyo', 'kanda', 'iidabashi', 'yotsuya', 'shinjuku'],
@@ -201,7 +207,8 @@ const days = {
         stops: [...mondayStops, ['motomura', '규카츠 모토무라 · 야에스', 'se'], ...mondayFinish],
         legs: [
           ...mondayStart, ['meal-walk', 'yaesu', 'motomura', 'kyobashi'],
-          ['meal-rail', ...ginzaLine.slice(0, -1)], ['rail', 'suehirocho', 'tawaramachi'], ...mondayEnd,
+          ['meal-rail', ...ginzaLine.slice(0, -1)], ['rail', 'suehirocho', 'tawaramachi'],
+          kappabashiFromTawaramachi, ...mondayEnd,
         ],
       },
       {
@@ -211,7 +218,19 @@ const days = {
         legs: [
           ...mondayStart, ['walk', 'yaesu', 'tokyo'], ['meal-rail', 'tokyo', 'kanda', 'akihabara'],
           ['meal-walk', 'akihabara', 'ichinisan', 'suehirocho'],
-          ['rail', 'suehirocho', 'tawaramachi'], ...mondayEnd,
+          ['rail', 'suehirocho', 'tawaramachi'], kappabashiFromTawaramachi, ...mondayEnd,
+        ],
+      },
+      {
+        label: '오가와(おが和) 닌교초점',
+        mealStop: 'ogawa',
+        stops: [...mondayStops, ['ogawa', '오가와 · 닌교초', 'e'], ...mondayFinish],
+        legs: [
+          ...mondayStart, ['meal-walk', 'yaesu', 'nihonbashi'],
+          ['meal-rail', 'nihonbashi', 'ningyocho'],
+          ['meal-walk', 'ningyocho', 'ogawa', 'ningyocho'],
+          ['meal-rail', 'ningyocho', 'higashiNihombashi', 'asakusabashi', 'kuramae', 'asakusaStation'],
+          ['meal-walk', 'asakusaStation', 'kappabashi'], ...mondayEnd,
         ],
       },
     ],
