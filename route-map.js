@@ -16,6 +16,7 @@ const points = {
   yotsuya: [139.73065, 35.68605],
   iidabashi: [139.74502, 35.70189],
   ueno: [139.77398, 35.70792],
+  uenoGyukatsu: [139.77444, 35.71045],
   uenoStation: [139.77708, 35.71374],
   tawaramachi: [139.79075, 35.70983],
   asakusa: [139.79553, 35.71340],
@@ -74,7 +75,7 @@ const airportStops = ['shinjuku', 'shibuya', 'shinagawa', 'tokyo', 'chiba', 'yot
 const shibuyaWalk = ['danton', 'parco', 'illumination', 'coco', 'shibuya'];
 const saturdayStops = [
   ['hotel', '히가시신주쿠', 'nw'],
-  ['ueno', '우에노·우나토토', 'sw'],
+  ['uenoGyukatsu', '우에노·규카츠', 'sw'],
   ['asakusa', '아사쿠사', 'n'],
   ['solamachi', '소라마치', 'ne'],
   ['odaiba', '오다이바', 'ne'],
@@ -82,7 +83,7 @@ const saturdayStops = [
 const saturdayLegs = [
   ['walk', 'hotel', 'higashi'],
   ['rail', 'higashi', 'iidabashi', 'ueno'],
-  ['walk', 'ueno', 'uenoStation'],
+  ['walk', 'ueno', 'uenoGyukatsu', 'uenoStation'],
   ['rail', 'uenoStation', 'tawaramachi'],
   ['walk', 'tawaramachi', 'asakusa', 'azuma', 'honjo'],
   ['rail', 'honjo', 'oshiage'],
@@ -202,6 +203,18 @@ const days = {
     meal: '점심 후보',
     variants: [
       {
+        label: '오가와(おが和) 닌교초점',
+        mealStop: 'ogawa',
+        stops: [...mondayStops, ['ogawa', '오가와 · 닌교초', 'e'], ...mondayFinish],
+        legs: [
+          ...mondayStart, ['meal-walk', 'yaesu', 'nihonbashi'],
+          ['meal-rail', 'nihonbashi', 'ningyocho'],
+          ['meal-walk', 'ningyocho', 'ogawa', 'ningyocho'],
+          ['meal-rail', 'ningyocho', 'higashiNihombashi', 'asakusabashi', 'kuramae', 'asakusaStation'],
+          ['meal-walk', 'asakusaStation', 'kappabashi'], ...mondayEnd,
+        ],
+      },
+      {
         label: '규카츠 모토무라 TOFROM 야에스점',
         mealStop: 'motomura',
         stops: [...mondayStops, ['motomura', '규카츠 모토무라 · 야에스', 'se'], ...mondayFinish],
@@ -219,18 +232,6 @@ const days = {
           ...mondayStart, ['walk', 'yaesu', 'tokyo'], ['meal-rail', 'tokyo', 'kanda', 'akihabara'],
           ['meal-walk', 'akihabara', 'ichinisan', 'suehirocho'],
           ['rail', 'suehirocho', 'tawaramachi'], kappabashiFromTawaramachi, ...mondayEnd,
-        ],
-      },
-      {
-        label: '오가와(おが和) 닌교초점',
-        mealStop: 'ogawa',
-        stops: [...mondayStops, ['ogawa', '오가와 · 닌교초', 'e'], ...mondayFinish],
-        legs: [
-          ...mondayStart, ['meal-walk', 'yaesu', 'nihonbashi'],
-          ['meal-rail', 'nihonbashi', 'ningyocho'],
-          ['meal-walk', 'ningyocho', 'ogawa', 'ningyocho'],
-          ['meal-rail', 'ningyocho', 'higashiNihombashi', 'asakusabashi', 'kuramae', 'asakusaStation'],
-          ['meal-walk', 'asakusaStation', 'kappabashi'], ...mondayEnd,
         ],
       },
     ],
