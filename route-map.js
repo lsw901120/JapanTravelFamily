@@ -5,6 +5,7 @@ const points = {
   hotel: [139.70834, 35.69720],
   maruetsu: [139.70857, 35.69594],
   unatoto: [139.69576, 35.69142],
+  bshopShinjuku: [139.69931, 35.68926],
   lumine: [139.70115, 35.68969],
   shinjuku3: [139.70424, 35.69113],
   standardShinjuku: [139.70299, 35.69133],
@@ -152,10 +153,10 @@ const days = {
     base: 'local',
     stops: [
       ['shinjuku', 'JR 신주쿠역', 'sw'], ['hotel', '숙소', 'ne'], ['unatoto', '우나토토', 'nw'],
-      ['lumine', '루미네 2', 'se'], ['standardShinjuku', '스탠다드 프로덕츠 · 신주쿠', 'se'],
+      ['bshopShinjuku', 'Bshop·루미네', 'se'], ['standardShinjuku', '스탠다드 프로덕츠 · 신주쿠', 'se'],
       ['maruetsu', '마루에츠', 'e'], ['hotel', '숙소 복귀', 'ne'],
     ],
-    legs: [['walk', 'shinjuku', 'hotel', 'unatoto', 'lumine', 'standardShinjuku', 'maruetsu', 'hotel']],
+    legs: [['walk', 'shinjuku', 'hotel', 'unatoto', 'bshopShinjuku', 'lumine', 'standardShinjuku', 'maruetsu', 'hotel']],
     airport: {time: '14:23 → 15:41', inbound: true},
   },
   2: {
